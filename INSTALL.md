@@ -1,8 +1,8 @@
-# Netgen Layouts & Remote Media integration installation instructions
+# Exponential Platform Layouts & Remote Media integration installation instructions
 
 ## Use Composer
 
-Run the following command to install Netgen Layouts & Remote Media integration:
+Run the following command to install Exponential Platform Layouts & Remote Media integration:
 
 ```bash
 composer require netgen/layouts-remote-media

@@ -1,4 +1,4 @@
-# Netgen Layouts Remote Media upgrade instructions
+# Exponential Platform Layouts Remote Media upgrade instructions
 
 ## Upgrade from 1.0 to 2.0
 
