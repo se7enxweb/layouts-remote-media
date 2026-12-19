@@ -11,6 +11,8 @@ use Netgen\RemoteMedia\API\Values\RemoteResourceLocation;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
+use function array_map;
+
 #[CoversClass(RemoteMediaItem::class)]
 final class RemoteMediaItemTest extends TestCase
 {
@@ -42,10 +44,13 @@ final class RemoteMediaItemTest extends TestCase
 
         self::assertNull($remoteMediaItem->getId());
 
-        // The location keeps crop settings as arrays and builds new objects on each read.
-        self::assertEquals(
-            $location->getCropSettings(),
-            $remoteMediaItem->getRemoteResourceLocation()->getCropSettings(),
+        // The location keeps crop settings as arrays and builds new objects on each read,
+        // so the settings are compared by value.
+        $toArray = static fn (CropSettings $cropSettings): array => $cropSettings->toArray();
+
+        self::assertSame(
+            array_map($toArray, $location->getCropSettings()),
+            array_map($toArray, $remoteMediaItem->getRemoteResourceLocation()->getCropSettings()),
         );
 
         self::assertSame(
