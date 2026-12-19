@@ -1,4 +1,4 @@
-# Netgen Layouts & Remote Media integration
+# Exponential Platform Layouts & Remote Media integration
 
 ## Installation & upgrade instructions
 

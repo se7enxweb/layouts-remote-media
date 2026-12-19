@@ -1,4 +1,4 @@
-Netgen Layouts Remote Media upgrade instructions
+Exponential Platform Layouts Remote Media upgrade instructions
 ================================================
 
 Upgrade from 2.1 to 2.2
@@ -28,7 +28,7 @@ Version 2 of this bundle uses Netgen Remote Media version 3 which differs a lot 
 
 #### Cache configuration
 
-From version 2, this bundle uses cache to store next cursor when fetching remote media, due to incompatibility between cursor-based pagination in Remote Media and limit/offset based pagination in Netgen Layouts.
+From version 2, this bundle uses cache to store next cursor when fetching remote media, due to incompatibility between cursor-based pagination in Remote Media and limit/offset based pagination in Exponential Platform Layouts.
 
 You have to add configuration for cache pool as well as desired TTL:
 
