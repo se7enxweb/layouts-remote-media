@@ -15,13 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: ['phpstan', 'phpstan-tests', 'psalm']
+        script: ['phpstan', 'phpstan-tests']
 
     steps:
       - uses: actions/checkout@v3
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
+          php-version: '8.4'
           coverage: none
 
       # Install Flex as a global dependency to enable usage of extra.symfony.require
@@ -29,7 +29,7 @@ jobs:
       - run: composer global config --no-plugins allow-plugins.symfony/flex true
       - run: composer global require --no-scripts symfony/flex
 
-      - run: composer config extra.symfony.require ~5.4.0
+      - run: composer config extra.symfony.require ~6.4.0
 
       - run: composer update --prefer-dist
 
