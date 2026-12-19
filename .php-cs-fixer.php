@@ -6,6 +6,8 @@ require_once __DIR__ . '/vendor/netgen/layouts-coding-standard/lib/PhpCsFixer/Co
 return (new Netgen\Layouts\CodingStandard\PhpCsFixer\Config())
     ->addRules([
         'trailing_comma_in_multiline' => ['elements' => ['arrays', 'arguments', 'match', 'parameters']],
+        // The package supports PHP 8.1, where mb_trim() and friends do not exist yet
+        'mb_str_functions' => false,
     ])
     ->setFinder(
         PhpCsFixer\Finder::create()
