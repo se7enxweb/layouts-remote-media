@@ -1,5 +1,5 @@
 {
-    "name": "netgen/layouts-remote-media",
+    "name": "se7enxweb/layouts-remote-media",
     "description": "Netgen Layouts & Remote Media integration",
     "license": "GPL-2.0-only",
     "type": "symfony-bundle",
@@ -34,6 +34,9 @@
         "coverage": "@php -dzend_extension=xdebug.so -dxdebug.mode=coverage vendor/bin/phpunit -c phpunit.xml --coverage-html=coverage --colors=always",
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --ansi",
         "phpstan-tests": "@php vendor/bin/phpstan analyse -c phpstan.tests.neon --ansi"
+    },
+    "replace": {
+        "netgen/layouts-remote-media": "self.version"
     },
     "autoload": {
         "psr-4": {
