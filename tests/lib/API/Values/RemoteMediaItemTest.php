@@ -42,7 +42,8 @@ final class RemoteMediaItemTest extends TestCase
 
         self::assertNull($remoteMediaItem->getId());
 
-        self::assertSame(
+        // The location keeps crop settings as arrays and builds new objects on each read.
+        self::assertEquals(
             $location->getCropSettings(),
             $remoteMediaItem->getRemoteResourceLocation()->getCropSettings(),
         );
