@@ -11,6 +11,12 @@ jobs:
   static-analysis:
     name: ${{ matrix.script }}
     runs-on: ubuntu-latest
+    # This line depends on the Symfony 3.4 kernel, and every Symfony 3.4
+    # release carries security advisories without a fixed version. Composer
+    # refuses those by default, so only these CI installs allow them. The
+    # package itself and its consumers keep the default blocking.
+    env:
+      COMPOSER_NO_SECURITY_BLOCKING: 1
 
     strategy:
       fail-fast: false
